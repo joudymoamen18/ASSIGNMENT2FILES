@@ -44,4 +44,7 @@ int getKey(const Node& n, int i);
 int getValue(const Node& n, int i);
 void setPair(Node& n, int i, int key, int value);
 
+//Search function
+int SearchARecord(std::string filename, int RecordID);
+
 #endif
