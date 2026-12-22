@@ -44,6 +44,9 @@ int getKey(const Node& n, int i);
 int getValue(const Node& n, int i);
 void setPair(Node& n, int i, int key, int value);
 
+//Insert function
+int InsertNewRecordAtIndex(std::string filename, int Key, int ByteOffset);
+
 //Search function
 int SearchARecord(std::string filename, int RecordID);
 
