@@ -20,9 +20,11 @@ int SearchARecord(string filename, int RecordID)
     }
 
     int currentNode = ROOT_INDEX;
+    int steps = 0;
 
-    while (true)
+    while (steps < numberOfNodes)
     {
+        ++steps;
         if (currentNode <= 0 || currentNode >= numberOfNodes)
         {
             file.close();
@@ -100,4 +102,8 @@ int SearchARecord(string filename, int RecordID)
             return -1;
         }
     }
+
+    // Traversal exceeded node count (corrupted circular reference)
+    file.close();
+    return -1;
 }

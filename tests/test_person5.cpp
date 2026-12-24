@@ -1,4 +1,4 @@
-#include "Insert.h"
+#include "../Insert.h"
 #include <iostream>
 #include <string>
 #include <vector>
@@ -371,6 +371,15 @@ static void testSplitAndCapacityEdgeCases() {
 
     // Smoke test DisplayIndexFileContent
     DisplayIndexFileContent(F);
+
+    // Corrupted circular pointer in internal node must terminate and return -1
+    loadTable(F, {
+        row({-1, 3}),
+        row({1, 50, 2}),
+        row({1, 50, 1})
+    });
+    check(SearchARecord(F, 10) == -1,
+          "SearchARecord exits cleanly on corrupted circular child pointer");
 }
 
 int main() {

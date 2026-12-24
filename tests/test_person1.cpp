@@ -1,4 +1,4 @@
-#include "IndexFile.h"
+#include "../IndexFile.h"
 #include <iostream>
 #include <cassert>
 using namespace std;
