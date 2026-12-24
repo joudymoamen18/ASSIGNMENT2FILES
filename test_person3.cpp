@@ -88,12 +88,13 @@ int main() {
     check(ok && dump() == table(2, {{0, 3, 12, 7, 24, 10, 48, 14, 72, 24, 60}}),
           "PDF page 1 table");
 
-    // Replace this expectation once Persons 4 and 5 handle overflow
-    before = dump();
-    check(InsertNewRecordAtIndex(F, 19, 84) == -1 && dump() == before,
-          "full leaf (stub): returns -1, file unchanged");
-    check(InsertNewRecordAtIndex(F, 99, 1) == -1 && dump() == before,
-          "full leaf with new maximum: unchanged");
+    // PDF page 1 -> page 2: full root leaf splits into nodes 2 and 3
+    check(add(19, 84, 3) && dump() == table(4, {{1, 10, 2, 24, 3},
+                                                {0, 3, 12, 7, 24, 10, 48},
+                                                {0, 14, 72, 19, 84, 24, 60}}),
+          "full root leaf splits into PDF page 2 table");
+    check(add(99, 1, 3) && dump()[1] == row({1, 10, 2, 99, 3}),
+          "new maximum after split raises root separator");
 
     // PDF page 2 -> page 3 (offset 196 is what the table shows for key 30)
     load(table(4, {{1, 10, 2, 24, 3}, {0, 3, 12, 7, 24, 10, 48},
