@@ -145,7 +145,7 @@ int handleLeafOverflow(fstream& file, const vector<int>& path,
                        int key, int byteOffset) {
     if (path.empty() || key == EMPTY || byteOffset < 0) return -1;
 
-    // Build the leaf's six sorted entries in memory.
+    
     const int leafIndex = path.back();
     Node leaf;
     if (!readNode(file, leafIndex, leaf) || !isLeaf(leaf)) return -1;
@@ -169,8 +169,8 @@ int handleLeafOverflow(fstream& file, const vector<int>& path,
     
     int required = 0;
     bool splittingRoot = (path.size() == 1);
-    ++required; // right half of the leaf
-    if (splittingRoot) ++required; // left half copied out of root
+    ++required; 
+    if (splittingRoot) ++required; 
     else {
         
 
